@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
+import 'package:task_manager/utils/custom_loader.dart';
 import 'package:task_manager/views/terms_and_condition_view/controller/terms_and_condition_controller.dart';
 
 class TermsAndConditionView extends StatefulWidget {
@@ -15,12 +16,17 @@ class _TermsAndConditionViewState extends State<TermsAndConditionView> {
       Get.find<TermsAndConditionController>();
 
   Future<void> fetchData() async {
-    await termsAndConditionController.getTerms();
+    try {
+      await termsAndConditionController.getTerms();
+    } catch (e) {
+      debugPrint('$e');
+    }
   }
 
   @override
   void initState() {
     // TODO: implement initState
+    super.initState();
     fetchData();
   }
 
@@ -31,7 +37,15 @@ class _TermsAndConditionViewState extends State<TermsAndConditionView> {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Html(data: termsAndConditionController.termsdata),
+          child: GetBuilder<TermsAndConditionController>(
+            builder: ((controller) {
+              return Visibility(
+                visible: !controller.isLoading,
+                replacement: Center(child: CustomLoader()),
+                child: Html(data: termsAndConditionController.termsdata),
+              );
+            }),
+          ),
         ),
       ),
     );

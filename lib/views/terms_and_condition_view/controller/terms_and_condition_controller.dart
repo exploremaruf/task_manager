@@ -5,17 +5,34 @@ import 'package:http/http.dart';
 import 'package:task_manager/constant/app_url.dart';
 
 class TermsAndConditionController extends GetxController {
-  String? termsdata;
+  bool isLoading = false;
+
+  String termsdata='';
 
   Future getTerms() async {
-    Uri url = Uri.parse(AppUrl.termsAndCondition);
+    isLoading = true;
+    update();
 
-    var response = await get(url);
+    try {
+      Uri url = Uri.parse(AppUrl.termsAndCondition);
 
-    print(response.body.toString());
+      var response = await get(url);
 
-    var responseBody = jsonDecode(response.body);
+      if (response.statusCode == 200) {
+        var responseBody = jsonDecode(response.body);
 
-    termsdata = responseBody['data']['content'];
+        termsdata = responseBody['data']['content'];
+      } else {
+        Get.snackbar(
+          'Something went wrong',
+          'statuscode:${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      Get.snackbar('Something went wrong', '$e');
+    } finally {
+      isLoading = false;
+      update();
+    }
   }
 }
