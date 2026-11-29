@@ -10,6 +10,7 @@ import 'package:task_manager/views/faq_view/help_view.dart';
 import 'package:task_manager/views/myprofile_view/myprofile_view.dart';
 import 'package:task_manager/views/privacy_policy_view/privacy_policy_view.dart';
 import 'package:task_manager/views/profile_view/widgets/profile_item_tile.dart';
+import 'package:task_manager/views/terms_and_condition_view/terms_and_condition_view.dart';
 
 class ProfileBody extends StatefulWidget {
   const ProfileBody({super.key});
@@ -50,7 +51,7 @@ class _ProfileBodyState extends State<ProfileBody> {
           icon: Icons.article,
           title: 'Terms & Condition',
           ontap: () {
-            // Get.to(TermsAndConditionView());
+            Get.to(TermsAndConditionView());
           },
         ),
         ProfileItemTile(
