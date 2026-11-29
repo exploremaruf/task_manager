@@ -9,11 +9,15 @@ import 'custom_text.dart';
 class TaskDetailsTemplate extends StatelessWidget {
   final String title;
   final String description;
+  final VoidCallback onDelete;
+  final VoidCallback onEdit;
 
   const TaskDetailsTemplate({
     super.key,
     required this.title,
     required this.description,
+    required this.onDelete,
+    required this.onEdit,
   });
 
   @override
@@ -119,9 +123,12 @@ class TaskDetailsTemplate extends StatelessWidget {
                                       context: context,
                                       barrierDismissible: false,
                                       builder: (context) {
-                                        return  WarningDialog(
+                                        return WarningDialog(
                                           title: 'Warning!',
-                                          message: 'Are you sure you want to delete?', onConfirm: () {  },
+                                          message: 'Are you sure you want to delete?',
+                                          onConfirm: () {
+                                            onDelete();
+                                          },
                                         );
                                       },
                                     );
@@ -162,9 +169,7 @@ class TaskDetailsTemplate extends StatelessWidget {
                                 SizedBox(width: 8),
                                 TextButton(
                                   onPressed: () {
-                                    Get.to(EditTaskView());
-
-
+                                    onEdit();
                                   },
                                   style: TextButton.styleFrom(
                                     backgroundColor: Colors.green.shade50,

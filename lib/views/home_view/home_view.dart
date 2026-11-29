@@ -25,7 +25,9 @@ class _HomeViewState extends State<HomeView> {
     // TODO: implement initState
     super.initState();
     loadUserInfo();
-    GetTasks();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      GetTasks();
+    });
   }
 
   Future<void> loadUserInfo() async {
@@ -34,12 +36,17 @@ class _HomeViewState extends State<HomeView> {
   }
 
   Future<void> GetTasks() async {
-    await taskController.getTasks();
+
+    try {
+      await taskController.getTasks();
+    } catch (e) {
+      debugPrint('Error fetching tasks: $e');
+    }
+
   }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -88,7 +95,6 @@ class _HomeViewState extends State<HomeView> {
               GetBuilder<TaskController>(
                 builder: (controller) {
                   final taskData = taskController.responseData?.data;
-
                   return Visibility(
                     visible: !controller.isLoading,
                     replacement: Center(child: CustomLoader()),
@@ -98,6 +104,7 @@ class _HomeViewState extends State<HomeView> {
                         itemCount: taskData?.tasks?.length,
                         itemBuilder: (context, index) {
                           return TaskItem(
+                            taskid: taskData?.tasks?[index].tId,
                             title: '${taskData?.tasks?[index].title}',
                             des: '${taskData?.tasks?[index].content}',
                           );

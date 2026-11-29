@@ -8,23 +8,25 @@ import 'package:task_manager/views/change_password/change_password_controller.da
 import 'package:task_manager/views/edit_profile_view/controller/update_profile_controller.dart';
 import 'package:task_manager/views/home_view/controller/task_controller.dart';
 import 'package:task_manager/views/myprofile_view/controller/currentprofilecontroller.dart';
+import 'package:task_manager/views/task_details_view/controller/delete_controller.dart';
+import 'package:task_manager/views/task_details_view/controller/taskdetails_controller.dart';
 import 'package:task_manager/views/terms_and_condition_view/controller/terms_and_condition_controller.dart';
 
 class InitialBinding extends Bindings {
   @override
   void dependencies() {
     // TODO: implement dependencies
-    Get.lazyPut<LoginController>(() => LoginController());
-    Get.lazyPut<DeleteAccountController>(() => DeleteAccountController());
-    Get.lazyPut<AddTaskController>(() => AddTaskController());
-    Get.lazyPut<OTPController>(() => OTPController());
-    Get.lazyPut<SignupController>(() => SignupController());
-    Get.lazyPut<ChangePasswordController>(() => ChangePasswordController());
-    Get.lazyPut<UpdateProfileController>(() => UpdateProfileController());
-    Get.lazyPut<Currentprofilecontroller>(() => Currentprofilecontroller());
-    Get.lazyPut<TaskController>( () => TaskController());
-    Get.lazyPut<TermsAndConditionController>(
-      () => TermsAndConditionController(),
-    );
+    Get.put<LoginController>(LoginController());
+    Get.put<DeleteAccountController>(DeleteAccountController());
+    Get.put<AddTaskController>(AddTaskController());
+    Get.put<OTPController>(OTPController());
+    Get.put<SignupController>(SignupController());
+    Get.put<ChangePasswordController>(ChangePasswordController());
+    Get.put<UpdateProfileController>(UpdateProfileController());
+    Get.put<Currentprofilecontroller>(Currentprofilecontroller());
+    Get.put<TaskController>(TaskController());
+    Get.put<TaskdetailsController>(TaskdetailsController());
+    Get.put<DeleteController>(DeleteController());
+    Get.put<TermsAndConditionController>(TermsAndConditionController());
   }
 }

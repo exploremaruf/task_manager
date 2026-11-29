@@ -9,8 +9,9 @@ import '../views/task_details_view/task_details_view.dart';
 class TaskItem extends StatelessWidget {
   final String title;
   final String des;
+  final String? taskid;
 
-  const TaskItem({super.key, required this.title, required this.des});
+  const TaskItem({super.key, required this.title, required this.des, this.taskid});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class TaskItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: GestureDetector(
         onTap: () {
-          Get.to(TaskDetailsView());
+          Get.to(TaskDetailsView(taskID: taskid ?? '',));
         },
         child: Container(
           width: double.infinity,

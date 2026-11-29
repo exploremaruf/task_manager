@@ -72,7 +72,7 @@ class _AddTaskViewState extends State<AddTaskView> {
                               title: title,
                               description: description,
                             );
-
+                            FocusScope.of(context).unfocus();
                             titleTEController.clear();
                             desTEController.clear();
                           },
