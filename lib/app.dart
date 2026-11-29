@@ -18,7 +18,10 @@ class TaskManager extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 350),
-      theme: ThemeData(inputDecorationTheme: _buildInputDecorationTheme()),
+      theme: ThemeData(
+          fontFamily: GoogleFonts.poppins().fontFamily,
+
+          inputDecorationTheme: _buildInputDecorationTheme()),
     );
   }
 
