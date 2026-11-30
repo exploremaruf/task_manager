@@ -13,4 +13,5 @@ class AppUrl {
   static const String changepassword = '$baseUrl/user/change-password';
   static const String deleteaccount = '$baseUrl/user/account';
   static const String getalltask = '$baseUrl/tasks?page=1&limit=20';
+  static const String avatarurl = '$baseUrl/user/avatar';
 }

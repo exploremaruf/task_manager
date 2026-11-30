@@ -1,11 +1,14 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:task_manager/constant/app_assets.dart';
 import 'package:task_manager/constant/app_colors.dart';
 import 'package:task_manager/utils/custom_loader.dart';
 import 'package:task_manager/utils/custom_text.dart';
 import 'package:task_manager/views/edit_profile_view/edit_profile_view.dart';
 import 'package:task_manager/views/myprofile_view/controller/currentprofilecontroller.dart';
-import 'package:task_manager/views/myprofile_view/widgets/myprofile_header.dart';
 import 'package:task_manager/views/myprofile_view/widgets/myprofile_item_tile.dart';
 
 class MyprofileView extends StatefulWidget {
@@ -114,7 +117,24 @@ class _MyprofileViewState extends State<MyprofileView> {
             child: Column(
               children: [
                 SizedBox(height: 20),
-                MyprofileHeader(name: profiledata?.firstName ?? ''),
+                // MyprofileHeader(name: profiledata?.firstName ?? ''),
+                Container(
+                  height: 100,
+                  width: 100,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(50),
+                    image: DecorationImage(
+                      image: AssetImage(AppAssets.profilescreenimage),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10),
+                CustomText(
+                  text: profiledata?.firstName ?? '',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
                 SizedBox(height: 16),
                 MyprofileItemTile(
                   icon: Icons.account_circle_outlined,
