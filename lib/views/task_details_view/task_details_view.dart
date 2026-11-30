@@ -4,6 +4,7 @@ import 'package:task_manager/constant/app_colors.dart';
 import 'package:task_manager/utils/custom_loader.dart';
 import 'package:task_manager/utils/custom_text.dart';
 import 'package:task_manager/utils/task_details_template.dart';
+import 'package:task_manager/views/edit_task_view/edit_task_view.dart';
 
 import 'controller/delete_controller.dart';
 import 'controller/taskdetails_controller.dart';
@@ -87,8 +88,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   description: '${taskData?.content}',
                   onDelete: () {
                     deleteTask();
-                  },
-                  onEdit: () {},
+                  }, taskId: widget.taskID,
+
                 ),
               );
             },
