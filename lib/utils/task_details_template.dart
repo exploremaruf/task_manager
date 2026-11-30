@@ -10,14 +10,14 @@ class TaskDetailsTemplate extends StatelessWidget {
   final String title;
   final String description;
   final VoidCallback onDelete;
-  final VoidCallback onEdit;
+  final String taskId;
 
   const TaskDetailsTemplate({
     super.key,
     required this.title,
     required this.description,
     required this.onDelete,
-    required this.onEdit,
+    required this.taskId,
   });
 
   @override
@@ -169,7 +169,13 @@ class TaskDetailsTemplate extends StatelessWidget {
                                 SizedBox(width: 8),
                                 TextButton(
                                   onPressed: () {
-                                    onEdit();
+                                    Get.to(
+                                      EditTaskView(
+                                        title: title,
+                                        description: description,
+                                        taskId: taskId,
+                                      ),
+                                    );
                                   },
                                   style: TextButton.styleFrom(
                                     backgroundColor: Colors.green.shade50,

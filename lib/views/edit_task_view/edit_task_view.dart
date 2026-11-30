@@ -1,13 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:task_manager/views/edit_task_view/controller/edit_task_controller.dart';
 
 import '../../constant/app_colors.dart';
 import '../../utils/app_button.dart';
 import '../../utils/app_input_fields.dart';
 import '../../utils/custom_text.dart';
 
-class EditTaskView extends StatelessWidget {
-  const EditTaskView({super.key});
+class EditTaskView extends StatefulWidget {
+  final String title;
+  final String description;
+  final dynamic taskId;
+
+  const EditTaskView({
+    super.key,
+    required this.title,
+    required this.description,
+    this.taskId,
+  });
+
+  @override
+  State<EditTaskView> createState() => _EditTaskViewState();
+}
+
+class _EditTaskViewState extends State<EditTaskView> {
+  final TextEditingController titleTEController = TextEditingController();
+  final TextEditingController descriptionTEController = TextEditingController();
+  final GlobalKey<FormState> formkey = GlobalKey<FormState>();
+
+  void SetInfo() {
+    titleTEController.text = widget.title;
+    descriptionTEController.text = widget.description;
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    SetInfo();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,30 +77,57 @@ class EditTaskView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AppInputFields(
-                    label: 'Task Title',
-                    hinttext: 'e.g. Design Landing Page Header',
+                  Form(
+                    key: formkey,
+                    child: Column(
+                      children: [
+                        AppInputFields(
+                          validator: ((value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter a title';
+                            } else {
+                              return null;
+                            }
+
+                          }),
+                          controller: titleTEController,
+                          label: 'Task Title',
+                          hinttext: 'e.g. Design Landing Page Header',
+                        ),
+                        SizedBox(height: 23),
+                        AppInputFields(
+                          validator: ((value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter a description';
+                            } else {
+                              return null;
+                            }
+
+                          }),
+
+                          controller: descriptionTEController,
+                          label: 'Description',
+                          hinttext: 'e.g. Include logo, navigation, and CTA button with brand color',
+                          maxlines: null,
+                          minlines: 3,
+                        ),
+                        SizedBox(height: 23),
+                      ],
+                    ),
                   ),
-                  SizedBox(height: 23),
-                  AppInputFields(
-                    label: 'Description',
-                    hinttext: 'e.g. Include logo, navigation, and CTA button with brand color',
-                    maxlines: null,
-                    minlines: 3,
-                  ),
-                  SizedBox(height: 23),
                   AppButton(
                     title: 'Update Task',
                     ontap: () {
-                      Get.snackbar(
-                        'Success',
-                        'Task Updated!',
-                        backgroundColor: Colors.black.withOpacity(0.5),
-                        colorText: Colors.white,
-                        forwardAnimationCurve: Curves.easeOutBack,
-                        duration: Duration(seconds: 2),
-                        isDismissible: true,
-                      );
+                      if (formkey.currentState!.validate()) {
+                        String title = titleTEController.text.toString();
+                        String description = descriptionTEController.text
+                            .toString();
+                        String taskId = widget.taskId;
+
+                        EditTaskController editTaskController =
+                        EditTaskController();
+                        editTaskController.updateTask(title, description, taskId);
+                      }
                     },
                   ),
                 ],
