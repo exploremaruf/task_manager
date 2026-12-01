@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -31,18 +33,21 @@ class _HomeViewState extends State<HomeView> {
   }
 
   Future<void> loadUserInfo() async {
-    user = await LocalStorage.getUserInfo();
-    setState(() {});
+    final userInfo = await LocalStorage.getUserInfo();
+
+    if (mounted) {
+      setState(() {
+        user = userInfo;
+      });
+    }
   }
 
   Future<void> GetTasks() async {
-
     try {
       await taskController.getTasks();
     } catch (e) {
       debugPrint('Error fetching tasks: $e');
     }
-
   }
 
   @override
@@ -57,9 +62,15 @@ class _HomeViewState extends State<HomeView> {
             children: [
               Row(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 28,
-                    backgroundImage: AssetImage(AppAssets.profileimage),
+                    backgroundImage:
+                        user?['base64Image'] != null &&
+                            user!['base64Image'].isNotEmpty
+                        ? MemoryImage(
+                            base64Decode(user!['base64Image'].split(',').last),
+                          )
+                        : const AssetImage(AppAssets.profilescreenimage),
                   ),
                   const SizedBox(width: 15),
                   Column(

@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:task_manager/constant/app_assets.dart';
 import 'package:task_manager/utils/custom_loader.dart';
 import 'package:task_manager/views/edit_profile_view/controller/update_profile_controller.dart';
-import 'package:task_manager/views/edit_profile_view/widgets/edit_profile_header_widget.dart';
 
 import '../../constant/app_colors.dart';
 import '../../utils/app_button.dart';
@@ -12,15 +16,14 @@ import '../../utils/custom_text.dart';
 class EditProfileView extends StatefulWidget {
   final String firstname;
   final String lastname;
-  final String emailaddress;
   final String address;
+  final String base64image;
 
   const EditProfileView({
     super.key,
     required this.firstname,
     required this.lastname,
-    required this.emailaddress,
-    required this.address,
+    required this.address, required this.base64image,
   });
 
   @override
@@ -30,14 +33,28 @@ class EditProfileView extends StatefulWidget {
 class _EditProfileViewState extends State<EditProfileView> {
   final firstnameController = TextEditingController();
   final lastnameController = TextEditingController();
-  final emailaddressController = TextEditingController();
   final addressController = TextEditingController();
 
   void setInfo() {
     firstnameController.text = widget.firstname;
     lastnameController.text = widget.lastname;
-    emailaddressController.text = widget.emailaddress;
     addressController.text = widget.address;
+  }
+
+  File? image;
+
+  Future<void> _pickImage() async {
+    final pickedImage = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+    );
+
+    if (pickedImage != null) {
+      setState(() {
+        image = File(pickedImage.path);
+      });
+    } else {
+      debugPrint('No image selected');
+    }
   }
 
   @override
@@ -83,7 +100,51 @@ class _EditProfileViewState extends State<EditProfileView> {
             child: Column(
               children: [
                 SizedBox(height: 20),
-                EditProfileHeaderWidget(),
+                Stack(
+                  children: [
+                    Container(
+                      width: 150,
+                      height: 150,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(100),
+                        image: DecorationImage(
+                          image: image != null
+                              ? FileImage(image!)
+                              : widget.base64image.isNotEmpty
+                              ? MemoryImage(
+                            base64Decode(
+                              widget.base64image.split(',').last,
+                            ),
+                          )
+                              : AssetImage(AppAssets.profilescreenimage),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 113,
+                      right: 9,
+                      child: Container(
+                        height: 32,
+                        width: 32,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(50),
+                          color: AppColors.primary,
+                        ),
+                        child: IconButton(
+                          onPressed: () {
+                            _pickImage();
+                          },
+                          icon: Icon(
+                            Icons.photo_camera_outlined,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
                 SizedBox(height: 23),
                 Column(
                   children: [
@@ -126,6 +187,10 @@ class _EditProfileViewState extends State<EditProfileView> {
                                 lastname,
                                 address,
                               );
+
+                              if (image != null) {
+                                controller.uploadAvatar(image!);
+                              }
                             },
                           ),
                         );

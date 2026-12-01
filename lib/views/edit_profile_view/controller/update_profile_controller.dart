@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,7 +11,11 @@ import 'package:task_manager/constant/local_storage.dart';
 class UpdateProfileController extends GetxController {
   bool isLoading = false;
 
-  void updateProfile(String firstname, String lastname, String address) async {
+  Future<void> updateProfile(
+    String firstname,
+    String lastname,
+    String address,
+  ) async {
     isLoading = true;
     update();
 
@@ -52,6 +57,41 @@ class UpdateProfileController extends GetxController {
       }
     } catch (e) {
       debugPrint('Something went wrong: $e');
+    } finally {
+      isLoading = false;
+      update();
+    }
+  }
+
+  Future<void> uploadAvatar(File image) async {
+    try {
+      isLoading = true;
+      update();
+
+      String? token = await LocalStorage.getToken();
+
+      var request = http.MultipartRequest('POST', Uri.parse(AppUrl.avatarurl));
+
+      request.headers.addAll({'Authorization': 'Bearer $token'});
+
+      request.files.add(
+        await http.MultipartFile.fromPath('avatar', image.path),
+      );
+
+      var response = await request.send();
+
+      var responseData = await response.stream.bytesToString();
+
+      debugPrint('Status Code: ${response.statusCode}');
+      debugPrint('Response: $responseData');
+
+      if (response.statusCode == 200) {
+        Get.snackbar('Success', 'Profile picture updated successfully');
+      } else {
+        Get.snackbar('Error', 'Failed to upload profile picture');
+      }
+    } catch (e) {
+      debugPrint('Upload Error: $e');
     } finally {
       isLoading = false;
       update();

@@ -1,11 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:task_manager/constant/app_assets.dart';
 import 'package:task_manager/constant/app_colors.dart';
 import 'package:task_manager/utils/custom_loader.dart';
 import 'package:task_manager/utils/custom_text.dart';
 import 'package:task_manager/views/edit_profile_view/edit_profile_view.dart';
 import 'package:task_manager/views/myprofile_view/controller/currentprofilecontroller.dart';
-import 'package:task_manager/views/myprofile_view/widgets/myprofile_header.dart';
 import 'package:task_manager/views/myprofile_view/widgets/myprofile_item_tile.dart';
 
 class MyprofileView extends StatefulWidget {
@@ -87,8 +91,8 @@ class _MyprofileViewState extends State<MyprofileView> {
                 EditProfileView(
                   firstname: profiledata!.firstName,
                   lastname: profiledata.lastName,
-                  emailaddress: profiledata.gmail,
                   address: profiledata.address,
+                  base64image: profiledata.base64Image,
                 ),
               ),
               child: CircleAvatar(
@@ -114,7 +118,23 @@ class _MyprofileViewState extends State<MyprofileView> {
             child: Column(
               children: [
                 SizedBox(height: 20),
-                MyprofileHeader(name: profiledata?.firstName ?? ''),
+                // MyprofileHeader(name: profiledata?.firstName ?? ''),
+                CircleAvatar(
+                  radius: 50,
+                  backgroundColor: AppColors.textfieldcolor,
+                  backgroundImage:
+                      profiledata != null && profiledata.base64Image.isNotEmpty
+                      ? MemoryImage(
+                          base64Decode(profiledata.base64Image.split(',').last),
+                        )
+                      : AssetImage(AppAssets.profilescreenimage),
+                ),
+                SizedBox(height: 10),
+                CustomText(
+                  text: profiledata?.firstName ?? '',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
                 SizedBox(height: 16),
                 MyprofileItemTile(
                   icon: Icons.account_circle_outlined,

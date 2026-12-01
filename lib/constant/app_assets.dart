@@ -11,6 +11,6 @@ class AppAssets {
       'assets/images/taskitembackgroundimg.png';
   static const taskitemicon = 'assets/images/taskitemicon.png';
   static const profilescreenheaderbg = 'assets/images/profilescreenheaderbg.png';
-  static const profilescreenimage = 'assets/images/profilescreenimage.png';
+  static const profilescreenimage = 'assets/images/profileimage.jpeg';
   static const needhelpicon = 'assets/images/needhelpicon.png';
 }
