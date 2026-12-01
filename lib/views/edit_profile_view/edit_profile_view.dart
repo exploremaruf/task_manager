@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -15,15 +16,14 @@ import '../../utils/custom_text.dart';
 class EditProfileView extends StatefulWidget {
   final String firstname;
   final String lastname;
-  final String emailaddress;
   final String address;
+  final String base64image;
 
   const EditProfileView({
     super.key,
     required this.firstname,
     required this.lastname,
-    required this.emailaddress,
-    required this.address,
+    required this.address, required this.base64image,
   });
 
   @override
@@ -33,13 +33,11 @@ class EditProfileView extends StatefulWidget {
 class _EditProfileViewState extends State<EditProfileView> {
   final firstnameController = TextEditingController();
   final lastnameController = TextEditingController();
-  final emailaddressController = TextEditingController();
   final addressController = TextEditingController();
 
   void setInfo() {
     firstnameController.text = widget.firstname;
     lastnameController.text = widget.lastname;
-    emailaddressController.text = widget.emailaddress;
     addressController.text = widget.address;
   }
 
@@ -112,6 +110,12 @@ class _EditProfileViewState extends State<EditProfileView> {
                         image: DecorationImage(
                           image: image != null
                               ? FileImage(image!)
+                              : widget.base64image.isNotEmpty
+                              ? MemoryImage(
+                            base64Decode(
+                              widget.base64image.split(',').last,
+                            ),
+                          )
                               : AssetImage(AppAssets.profilescreenimage),
                           fit: BoxFit.cover,
                         ),

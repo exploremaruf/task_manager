@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -90,8 +91,8 @@ class _MyprofileViewState extends State<MyprofileView> {
                 EditProfileView(
                   firstname: profiledata!.firstName,
                   lastname: profiledata.lastName,
-                  emailaddress: profiledata.gmail,
                   address: profiledata.address,
+                  base64image: profiledata.base64Image,
                 ),
               ),
               child: CircleAvatar(
@@ -118,16 +119,15 @@ class _MyprofileViewState extends State<MyprofileView> {
               children: [
                 SizedBox(height: 20),
                 // MyprofileHeader(name: profiledata?.firstName ?? ''),
-                Container(
-                  height: 100,
-                  width: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(50),
-                    image: DecorationImage(
-                      image: AssetImage(AppAssets.profilescreenimage),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                CircleAvatar(
+                  radius: 50,
+                  backgroundColor: AppColors.textfieldcolor,
+                  backgroundImage:
+                      profiledata != null && profiledata.base64Image.isNotEmpty
+                      ? MemoryImage(
+                          base64Decode(profiledata.base64Image.split(',').last),
+                        )
+                      : AssetImage(AppAssets.profilescreenimage),
                 ),
                 SizedBox(height: 10),
                 CustomText(
